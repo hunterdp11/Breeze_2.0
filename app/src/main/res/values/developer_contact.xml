@@ -1,0 +1,10 @@
+<resources>
+    <item type="drawable" name="dev_profile">@drawable/breeze_emblem</item>
+    <string name="developer_email" translatable="false" />
+    <string name="developer_telegram_handle" translatable="false" />
+    <string name="developer_telegram_url" translatable="false" />
+    <string name="developer_upi_id" translatable="false" />
+    <string name="developer_paypal_handle" translatable="false" />
+    <string name="developer_paypal_url" translatable="false" />
+    <string name="developer_upi_name" translatable="false" />
+</resources>

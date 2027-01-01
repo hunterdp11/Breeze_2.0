@@ -1,0 +1,20 @@
+<resources>
+    <string name="intro_sound">Lecture</string>
+    <string name="intro_sound_title">Place à la musique</string>
+    <string name="intro_sound_body">Lancez votre musique en un instant grâce à des commandes simples.</string>
+    <string name="intro_eq">Son</string>
+    <string name="intro_eq_title">Réglez votre casque</string>
+    <string name="intro_eq_body">Ajustez les basses et la clarté avec l’égaliseur à 10 bandes.</string>
+    <string name="intro_lyrics">Paroles</string>
+    <string name="intro_lyrics_title">Suivez chaque mot</string>
+    <string name="intro_lyrics_body">Les paroles défilent au rythme de la musique. Activez la traduction à tout moment.</string>
+    <string name="intro_rooms">Salons en direct</string>
+    <string name="intro_rooms_title">Écoutez ensemble</string>
+    <string name="intro_rooms_body">Créez un salon public ou privé pour écouter la même chanson en même temps que vos amis.</string>
+    <string name="intro_picks">Découverte</string>
+    <string name="intro_picks_title">Pour vous</string>
+    <string name="intro_picks_body">Découvrez des artistes et des mix inspirés de vos écoutes.</string>
+    <string name="intro_signed_in">Connexion sous le nom de %1$s. Votre bibliothèque, vos mix et votre historique sont synchronisés.</string>
+    <string name="intro_genres">Choisissez vos genres préférés pour découvrir des artistes et des titres.</string>
+    <string name="intro_edition">Édition audio</string>
+</resources>

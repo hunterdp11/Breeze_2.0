@@ -1,0 +1,9 @@
+<resources>
+    <string name="voice_search">Pesquisa por voz</string>
+    <string name="voice_listening">Ouvindo…</string>
+    <string name="voice_processing">Um momento…</string>
+    <string name="voice_permission">Permita o acesso ao microfone nas configurações.</string>
+    <string name="voice_unavailable">A pesquisa por voz não está disponível neste dispositivo ou idioma.</string>
+    <string name="voice_network">Verifique sua conexão e tente novamente.</string>
+    <string name="voice_retry">Pode repetir?</string>
+</resources>

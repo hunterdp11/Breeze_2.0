@@ -1,0 +1,46 @@
+# Changelog
+
+## [2.0.0](https://github.com/hunterdp11/Breeze_2.0/releases/tag/v2.0.0) - 2027-01-01
+
+- Prepare Home, the player, Up Next and lyrics during first-time setup. Battery saver skips the player preview.
+- Limit concurrent queue artwork requests and cancel pending work when skipping tracks.
+- Update the voice search animation and the theme, accent and language pickers.
+- Search by voice from Home and see the words as your device recognizes them.
+- Follow the host’s Vibe in Live Rooms and keep playback going when a queue runs out.
+- Browse more artists, follow lyrics with improved timing and open Up Next with less work during the transition.
+- Refine the search transition, touch feedback, playback controls and action menus.
+- Start Breeze Flow from Home. The mix adapts to listening time, early skips, likes and the selected music language.
+- Choose Light, Dark or OLED during setup, alongside Solid or Glass effects.
+- See the Breeze logo on the lyrics playback button when a track is paused.
+- Switch Vibes from the full player. Lo-fi softens vocals and slows playback slightly.
+- Scroll long queues while dragging a track and keep the active row under your finger.
+- Retry stalled streams at a lower bitrate when a compatible alternative is available.
+- Prepare the first On Repeat view during startup when listening history is available.
+- Preview your theme as you choose it. Welcome slides and sign-in use the same colors.
+- Move through lighter welcome slides with Back and Continue in fixed positions.
+- Keep the cover in view while browsing lyrics, Up Next or track actions on landscape tablets.
+- Show a default cover when artwork is missing and preload nearby thumbnails in Up Next.
+- Translate lyrics in groups of lines to preserve context and retry incomplete translations.
+- Check artist credits when matching playlist recordings to playback sources.
+- Soften the top and bottom edges of scrolling lyrics while keeping the active line sharp.
+- Use the same artist portraits in Music Preferences and Library.
+- Slide playlists and On Repeat fully offscreen when going back.
+- Scroll from the side margins on tablets. Portrait player artwork now spans the screen, and the rotating backdrop covers every corner in both orientations.
+- Keep the welcome illustrations still and the setup action visible on narrow screens and with larger text.
+- Feather scrolling content beneath headers when Glass is on. Solid mode and battery saver skip the blur.
+- Check recording length alongside title and artist to distinguish songs with the same name.
+- Prepare visible tracks in Listen Again, liked songs, listening history and smart playlists after scrolling stops.
+- Remove duplicate track and artist headings from the start of lyrics.
+- Download stable updates directly from GitHub Releases. Check the APK’s size, package, version and signing identity before opening the installer.
+- Limit official update checks to release builds signed with the Breeze certificate.
+- Add an experimental Sound Lab alongside the equalizer.
+- Keep the order of recent plays stable while browsing and let listeners restore hidden recommendations.
+- Refresh the launcher icon and improve the mini player transition.
+- Choose the interface language during setup. Select a separate language for Home and autoplay.
+- Follow artists and browse their recordings, albums and playlists.
+- Merge playlists and build a new mix of up to 200 recommendations.
+- Like a song from the media notification and follow playback in the mini player, lyrics and queue.
+- Improve matching for imported songs whose artist field repeats the title.
+- Reopen existing Live Rooms as the host, reset private invites and keep hosted rooms open when switching rooms or enabling Battery Saver.
+- Restrict playback controls to hosts and protect shared playlist snapshots from edits. See the [Firestore upgrade guide](firebase/README.md#upgrading-an-existing-project).
+- Add a local debug configuration and access tests for contributors.

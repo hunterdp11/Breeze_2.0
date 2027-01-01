@@ -1,0 +1,75 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+*.dex
+
+# Gradle & build artifacts
+.gradle/
+.kotlin/
+build/
+app/build/
+*/build/
+*.hprof
+
+# Local configuration & IDE state
+local.properties
+.idea/
+*.iml
+captures/
+.navigation/
+output.json
+
+# Signing keys & Firebase credentials (never commit to GitHub)
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+signing.properties
+google-services.json
+**/google-services.json
+
+# Debug logs
+logcat_*.txt
+*.log
+
+# Local workspace binaries
+adb.exe
+AdbWinApi.dll
+AdbWinUsbApi.dll
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Local service configuration and credentials
+.env
+.env.*
+.firebaserc
+.firebase/
+*adminsdk*.json
+*service-account*.json
+*serviceAccount*.json
+*.key
+*.pfx
+*.log.*
+dev_profile.webp
+ss/
+Breeze-Backups/
+BREEZE_HANDOFF.md
+*admin-sdk*.json
+*.der
+*.p8
+firebase/production-current.rules
+
+# Local promotional exports
+/Breeze-*.mp4
+/Breeze-*.wav
+/Breeze-*.png
+/Breeze-*.webp
+/Breeze-*.jpg
+
+# Optional release profile
+/app/src/release/res/values/developer_contact.xml

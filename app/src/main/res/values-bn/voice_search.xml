@@ -1,0 +1,9 @@
+<resources>
+    <string name="voice_search">বলে খুঁজুন</string>
+    <string name="voice_listening">শুনছি…</string>
+    <string name="voice_processing">একটু অপেক্ষা করুন…</string>
+    <string name="voice_permission">বলে খুঁজতে সেটিংসে মাইক্রোফোন ব্যবহারের অনুমতি দিন।</string>
+    <string name="voice_unavailable">এই ডিভাইস বা ভাষায় বলে খোঁজার সুবিধা নেই।</string>
+    <string name="voice_network">ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="voice_retry">আর একবার বলবেন?</string>
+</resources>

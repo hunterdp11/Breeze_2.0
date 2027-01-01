@@ -1,0 +1,81 @@
+// Run with -I so the same check works in a separate local release checkout.
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
+import java.util.zip.ZipInputStream
+
+allprojects { project ->
+    if (project.path != ':app') return
+    project.afterEvaluate {
+        project.tasks.register('releaseNotices') {
+            group = 'verification'
+            description = 'Check the runtime inventory and collect license texts for the release.'
+            doLast {
+                def source = project.findProperty('breezeNoticeRoot')
+                def root = source ? new File(source.toString()).canonicalFile : project.rootDir
+                def licenses = new File(root, 'licenses')
+                def expected = new File(licenses, 'RUNTIME.md').readLines('UTF-8')
+                    .findAll { it ==~ /[^:\s]+:[^:\s]+:[^:\s]+/ }.toSet()
+                def artifacts = project.configurations.releaseRuntimeClasspath.resolvedConfiguration
+                    .resolvedArtifacts.collectEntries { [(it.moduleVersion.id.toString()): it.file] }
+                def actual = artifacts.keySet()
+                def output = project.layout.buildDirectory.file('reports/Breeze-notices.zip').get().asFile
+                output.parentFile.mkdirs()
+                if (output.exists() && !output.delete()) throw new GradleException("Cannot replace $output")
+                if (expected != actual || expected.empty) {
+                    throw new GradleException("Review licenses/RUNTIME.md. Added: " +
+                        (actual - expected) + " Removed: " + (expected - actual))
+                }
+
+                def legalFile = { String path ->
+                    path.tokenize('/').last() ==~ /(?i)(license|licence|notice|copying|dependencies|al2\.0|lgpl2\.1|third_party_licenses)([-.][\w.-]+)?/
+                }
+                def tmp = new File(output.parentFile, 'Breeze-notices.zip.tmp')
+                int count = 0
+                tmp.withOutputStream { stream ->
+                    new ZipOutputStream(stream).withCloseable { zip ->
+                        def include = { String path, byte[] data ->
+                            if (path.startsWith('/') || path.contains('..') || path.contains('\\')) {
+                                throw new GradleException("Invalid notice path: $path")
+                            }
+                            def entry = new ZipEntry(path)
+                            entry.time = 0
+                            zip.putNextEntry(entry)
+                            zip.write(data)
+                            zip.closeEntry()
+                            count++
+                        }
+                        ['LICENSE', 'CREDITS.md', 'NOTICE'].each { include(it, new File(root, it).bytes) }
+                        licenses.listFiles().findAll { it.isFile() }.sort { it.name }.each {
+                            include('licenses/' + it.name, it.bytes)
+                        }
+                        artifacts.sort().each { id, artifact ->
+                            def base = 'libraries/' + id.replace(':', '/') + '/'
+                            new ZipFile(artifact).withCloseable { archive ->
+                                archive.entries().each { entry ->
+                                    if (entry.directory) return
+                                    if (legalFile(entry.name)) {
+                                        include(base + entry.name, archive.getInputStream(entry).bytes)
+                                    } else if (entry.name == 'classes.jar' ||
+                                            (entry.name.startsWith('libs/') && entry.name.endsWith('.jar'))) {
+                                        new ZipInputStream(archive.getInputStream(entry)).withCloseable { jar ->
+                                            for (def item = jar.nextEntry; item != null; item = jar.nextEntry) {
+                                                if (!item.directory && legalFile(item.name)) {
+                                                    def bytes = new ByteArrayOutputStream()
+                                                    jar.transferTo(bytes)
+                                                    include(base + entry.name + '/' + item.name, bytes.toByteArray())
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                java.nio.file.Files.move(tmp.toPath(), output.toPath())
+                println "Checked " + actual.size() + " artifacts. Wrote $count files to $output"
+            }
+        }
+    }
+}

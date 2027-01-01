@@ -1,0 +1,9 @@
+<resources>
+    <string name="voice_search">Pencarian suara</string>
+    <string name="voice_listening">Mendengarkan…</string>
+    <string name="voice_processing">Sebentar…</string>
+    <string name="voice_permission">Izinkan akses mikrofon di Setelan.</string>
+    <string name="voice_unavailable">Pencarian suara tidak tersedia di perangkat atau bahasa ini.</string>
+    <string name="voice_network">Periksa koneksi dan coba lagi.</string>
+    <string name="voice_retry">Bisa diulangi?</string>
+</resources>

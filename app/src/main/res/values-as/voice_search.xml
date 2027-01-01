@@ -1,0 +1,9 @@
+<resources>
+    <string name="voice_search">কথা কৈ বিচাৰক</string>
+    <string name="voice_listening">শুনি আছোঁ…</string>
+    <string name="voice_processing">অলপ ৰওক…</string>
+    <string name="voice_permission">কথা কৈ বিচাৰিবলৈ ছেটিংছত মাইক্ৰ’ফোন ব্যৱহাৰৰ অনুমতি দিয়ক।</string>
+    <string name="voice_unavailable">এই ডিভাইচ বা ভাষাত কথা কৈ বিচাৰিব নোৱাৰি।</string>
+    <string name="voice_network">ইণ্টাৰনেট সংযোগ পৰীক্ষা কৰি পুনৰ চেষ্টা কৰক।</string>
+    <string name="voice_retry">আকৌ এবাৰ ক’বনে?</string>
+</resources>

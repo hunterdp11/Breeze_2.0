@@ -1,0 +1,20 @@
+<resources>
+    <string name="intro_sound">Reprodução</string>
+    <string name="intro_sound_title">Só música</string>
+    <string name="intro_sound_body">Ouça sua música na hora com controles simples.</string>
+    <string name="intro_eq">Som</string>
+    <string name="intro_eq_title">Ajuste seus fones</string>
+    <string name="intro_eq_body">Regule os graves e a clareza com o equalizador de 10 bandas.</string>
+    <string name="intro_lyrics">Letras</string>
+    <string name="intro_lyrics_title">Acompanhe cada palavra</string>
+    <string name="intro_lyrics_body">A letra avança no ritmo da música. Ative a tradução quando quiser.</string>
+    <string name="intro_rooms">Salas ao vivo</string>
+    <string name="intro_rooms_title">Ouçam juntos</string>
+    <string name="intro_rooms_body">Crie uma sala pública ou privada para ouvir música em sincronia com seus amigos.</string>
+    <string name="intro_picks">Descobertas</string>
+    <string name="intro_picks_title">Feito para você</string>
+    <string name="intro_picks_body">Descubra artistas e mixes com base no que você ouve.</string>
+    <string name="intro_signed_in">Você entrou como %1$s. Sua biblioteca, seus mixes e seu histórico estão sincronizados.</string>
+    <string name="intro_genres">Escolha seus gêneros favoritos para receber sugestões de artistas e músicas.</string>
+    <string name="intro_edition">Edição de áudio</string>
+</resources>

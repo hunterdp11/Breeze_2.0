@@ -1,0 +1,9 @@
+<resources>
+    <string name="voice_search">बोलकर खोजें</string>
+    <string name="voice_listening">सुन रहे हैं…</string>
+    <string name="voice_processing">बस एक पल…</string>
+    <string name="voice_permission">बोलकर खोजने के लिए सेटिंग में माइक्रोफ़ोन की अनुमति दें।</string>
+    <string name="voice_unavailable">इस डिवाइस या भाषा में बोलकर खोजने की सुविधा उपलब्ध नहीं है।</string>
+    <string name="voice_network">इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।</string>
+    <string name="voice_retry">एक बार फिर बोलें।</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="voice_search">बुंनानै नागिर</string>
+    <string name="voice_listening">खोनासंगासिनो दं…</string>
+    <string name="voice_processing">एसे नेथां…</string>
+    <string name="voice_permission">बुंनानै नागिरनो सेटिंसआव माइक्र’फन बाहायनो गनायथि हो।</string>
+    <string name="voice_unavailable">बे डिभाइस एबा रावआव बुंनानै नागिरनो हाया।</string>
+    <string name="voice_network">इन्टारनेट संजाबनायखौ आनजाद खालामनानै फिन नाजा।</string>
+    <string name="voice_retry">खेबसे फिन बुं।</string>
+</resources>

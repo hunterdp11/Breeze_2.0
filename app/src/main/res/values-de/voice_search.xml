@@ -1,0 +1,9 @@
+<resources>
+    <string name="voice_search">Sprachsuche</string>
+    <string name="voice_listening">Ich höre zu…</string>
+    <string name="voice_processing">Einen Moment…</string>
+    <string name="voice_permission">Erlaube den Mikrofonzugriff in den Einstellungen.</string>
+    <string name="voice_unavailable">Die Sprachsuche ist auf diesem Gerät oder in dieser Sprache nicht verfügbar.</string>
+    <string name="voice_network">Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="voice_retry">Kannst du das wiederholen?</string>
+</resources>

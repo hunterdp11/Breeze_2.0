@@ -1,0 +1,20 @@
+<resources>
+    <string name="intro_sound">প্লেব্যাক</string>
+    <string name="intro_sound_title">শুধুই গান</string>
+    <string name="intro_sound_body">সহজ নিয়ন্ত্রণে সঙ্গে সঙ্গেই শুনুন আপনার পছন্দের গান।</string>
+    <string name="intro_eq">শব্দ</string>
+    <string name="intro_eq_title">হেডফোনের সুর সাজান</string>
+    <string name="intro_eq_body">১০-ব্যান্ড ইকুয়ালাইজারে বেস ও শব্দের স্বচ্ছতা ঠিক করুন।</string>
+    <string name="intro_lyrics">গানের কথা</string>
+    <string name="intro_lyrics_title">তালে তালে গান</string>
+    <string name="intro_lyrics_body">গানের সঙ্গে কথাগুলো এগিয়ে চলে। ইচ্ছে হলে অনুবাদ দেখুন।</string>
+    <string name="intro_rooms">লাইভ রুম</string>
+    <string name="intro_rooms_title">একসঙ্গে শুনুন</string>
+    <string name="intro_rooms_body">পাবলিক বা ব্যক্তিগত রুম খুলে বন্ধুদের সঙ্গে একই সময়ে একই গান শুনুন।</string>
+    <string name="intro_picks">অন্বেষণ</string>
+    <string name="intro_picks_title">আপনার জন্য বাছাই</string>
+    <string name="intro_picks_body">আপনার শোনা গান থেকে খুঁজে নিন নতুন শিল্পী ও মিক্স।</string>
+    <string name="intro_signed_in">%1$s হিসেবে সাইন ইন করেছেন। আপনার লাইব্রেরি, মিক্স ও ইতিহাস সিঙ্ক হয়েছে।</string>
+    <string name="intro_genres">শিল্পী আর গানের পরামর্শ পেতে পছন্দের সঙ্গীতের ধরন বেছে নিন।</string>
+    <string name="intro_edition">অডিও সংস্করণ</string>
+</resources>

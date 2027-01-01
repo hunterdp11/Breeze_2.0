@@ -1,0 +1,155 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Personal profiles, private playlists and backups.
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      match /{allSubcollections=**} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // The lobby may read public rooms and rooms owned by the caller.
+    match /sync_rooms/{room} {
+      function signed() {
+        return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      function uid() { return request.auth.uid; }
+      function host() { return resource.data.hostId == uid(); }
+      function after() { return request.resource.data; }
+      function changes() { return after().diff(resource.data).affectedKeys(); }
+      function members() { return resource.data.get('roomMembers', {}); }
+      function invited() {
+        return resource.data.accessKey is string && resource.data.accessKey.size() > 0
+          && uid() in members() && members()[uid()].key == resource.data.accessKey;
+      }
+      function validPlayback(s) {
+        return s is map && s.keys().hasOnly(['songId','songTitle','songArtist','songArtUrl','isPlaying','positionMs','updatedAt','vibe'])
+          && s.get('vibe', 'ORIGINAL') in ['ORIGINAL', 'SLOWED', 'NIGHTCORE', 'LOFI']
+          && (s.songId == null || s.songId is string)
+          && (s.songTitle == null || s.songTitle is string)
+          && (s.songArtist == null || s.songArtist is string)
+          && (s.songArtUrl == null || s.songArtUrl is string)
+          && s.isPlaying is bool && s.positionMs is int && s.positionMs >= 0
+          && s.updatedAt == request.time;
+      }
+      function validEntry(entry) {
+        return entry is map && entry.keys().hasOnly(['name','key'])
+          && entry.name is string && entry.name.size() > 0 && entry.name.size() <= 100
+          && ((resource.data.isPublic == true && entry.key == null)
+            || (resource.data.isPublic == false && resource.data.accessKey is string
+              && resource.data.accessKey.size() > 0 && entry.key == resource.data.accessKey));
+      }
+      function ownMembership() {
+        let next = after().roomMembers;
+        return next is map && next.diff(members()).affectedKeys().hasOnly([uid()])
+          && ((uid() in next && validEntry(next[uid()]))
+            || (!(uid() in next) && uid() in members()));
+      }
+      function resetInvite() {
+        return resource.data.isPublic == false
+          && changes().hasOnly(['accessKey','roomMembers','listeners'])
+          && after().accessKey is string && after().accessKey.size() >= 32
+          && after().accessKey != resource.data.get('accessKey', null)
+          && after().roomMembers == {} && after().listeners == [];
+      }
+
+      allow list: if signed() && (resource.data.isPublic == true || host());
+      allow get: if signed() && (resource.data.isPublic == true || host() || invited());
+      allow create: if signed() && after().hostId == uid()
+        && after().keys().hasOnly(['hostId','hostName','isPublic','accessKey','listeners','roomMembers','createdAt','state'])
+        && after().hostName is string && after().hostName.size() > 0
+        && after().listeners == [] && after().roomMembers == {}
+        && after().createdAt is timestamp && validPlayback(after().state)
+        && ((after().isPublic == true && after().accessKey == null)
+          || (after().isPublic == false && after().accessKey is string && after().accessKey.size() > 0));
+      allow update: if signed() && (
+        (host() && ((changes().hasOnly(['state']) && validPlayback(after().state)) || resetInvite()))
+        || (!host() && changes().hasOnly(['roomMembers']) && ownMembership()));
+      allow delete: if signed() && host();
+    }
+
+    // Anyone with the exact code can import an immutable snapshot. No directory queries.
+    match /shared_playlists/{code} {
+      allow get: if true;
+      allow create: if request.auth != null
+        && request.auth.token.firebase.sign_in_provider in ['google.com','anonymous']
+        && request.resource.data.authorId == request.auth.uid
+        && code.matches('[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{6}')
+        && request.resource.data.code == code
+        && request.resource.data.keys().hasOnly(['code','name','authorName','authorId','songCount','createdAt','coverArt','songs'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0
+        && request.resource.data.authorName is string && request.resource.data.createdAt is timestamp
+        && (request.resource.data.coverArt == null || request.resource.data.coverArt is string)
+        && request.resource.data.songs is list && request.resource.data.songCount is int
+        && request.resource.data.songCount == request.resource.data.songs.size()
+        && request.resource.data.songCount > 0;
+      allow delete: if request.auth != null && resource.data.authorId == request.auth.uid;
+    }
+
+    // Invite-only collaborative playlists.
+    match /collabPlaylists/{playlist} {
+      function signed() {
+        return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous';
+      }
+      function uid() { return request.auth.uid; }
+      function member() { return signed() && uid() in resource.data.members; }
+      function owner() { return member() && resource.data.owner == uid(); }
+      function after() { return request.resource.data; }
+      function changes() { return after().diff(resource.data).affectedKeys(); }
+      function validName(value) { return value is string && value.size() > 0 && value.size() <= 80; }
+      function validTracks() { return after().songs is list && after().songs.size() <= 500; }
+      function validInvite(token) {
+        let path = /databases/$(database)/documents/collabPlaylists/$(playlist)/invites/$(token);
+        return token is string && token.matches('[A-Za-z0-9]{20}')
+          && exists(path) && !existsAfter(path)
+          && get(path).data.generation == resource.data.generation
+          && request.time < get(path).data.createdAt + duration.value(24, 'h');
+      }
+      function join() {
+        return signed() && !(uid() in resource.data.members)
+          && changes().hasOnly(['members','names','lastJoin'])
+          && after().members == resource.data.members.concat([uid()])
+          && after().members.size() <= 20
+          && after().names.diff(resource.data.names).affectedKeys().hasOnly([uid()])
+          && validName(after().names[uid()])
+          && validInvite(after().lastJoin);
+      }
+      function removeMember() {
+        let removed = resource.data.members.removeAll(after().members);
+        return changes().hasOnly(['members','names'])
+          && removed.size() == 1 && removed[0] != resource.data.owner
+          && (owner() || removed[0] == uid())
+          && after().members == resource.data.members.removeAll(removed)
+          && after().names.diff(resource.data.names).affectedKeys().hasOnly(removed)
+          && !(removed[0] in after().names);
+      }
+      allow get, list: if member();
+      allow create: if signed() && playlist.matches('[A-Za-z0-9]{20}')
+        && after().keys().hasOnly(['name','owner','members','names','songs','createdAt','generation','lastJoin'])
+        && after().owner == uid() && after().members == [uid()]
+        && after().names.keys().hasOnly([uid()]) && validName(after().names[uid()])
+        && after().createdAt == request.time && after().generation == 0 && after().lastJoin == ''
+        && validName(after().name) && after().songs == [];
+      allow update: if (member() && changes().hasOnly(['songs']) && validTracks())
+        || (owner() && changes().hasOnly(['name']) && validName(after().name))
+        || (owner() && changes().hasOnly(['generation']) && after().generation == resource.data.generation + 1)
+        || (member() && changes().hasOnly(['members','names']) && removeMember())
+        || join();
+      allow delete: if owner();
+
+      match /invites/{token} {
+        function parent() {
+          return /databases/$(database)/documents/collabPlaylists/$(playlist);
+        }
+        allow create: if signed() && get(parent()).data.owner == uid()
+          && token.matches('[A-Za-z0-9]{20}')
+          && request.resource.data.keys().hasOnly(['generation','createdAt'])
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.generation == get(parent()).data.generation;
+        allow delete: if signed() && !(uid() in get(parent()).data.members)
+          && uid() in getAfter(parent()).data.members && getAfter(parent()).data.lastJoin == token;
+      }
+    }
+  }
+}

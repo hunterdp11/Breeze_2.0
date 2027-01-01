@@ -1,0 +1,20 @@
+<resources>
+    <string name="intro_sound">प्लेबैक</string>
+    <string name="intro_sound_title">बस आप और संगीत</string>
+    <string name="intro_sound_body">आसान कंट्रोल के साथ अपना पसंदीदा संगीत तुरंत सुनें।</string>
+    <string name="intro_eq">आवाज़</string>
+    <string name="intro_eq_title">हेडफ़ोन की आवाज़ सँवारें</string>
+    <string name="intro_eq_body">10-बैंड इक्वलाइज़र से बास और आवाज़ की स्पष्टता बदलें।</string>
+    <string name="intro_lyrics">गीत के बोल</string>
+    <string name="intro_lyrics_title">हर बोल के साथ गुनगुनाएँ</string>
+    <string name="intro_lyrics_body">गाने के साथ बोल आगे बढ़ते हैं। जब चाहें अनुवाद चालू करें।</string>
+    <string name="intro_rooms">लाइव रूम</string>
+    <string name="intro_rooms_title">साथ सुनें</string>
+    <string name="intro_rooms_body">सार्वजनिक या निजी रूम बनाकर दोस्तों के साथ एक ही समय पर गाने सुनें।</string>
+    <string name="intro_picks">खोज</string>
+    <string name="intro_picks_title">आपके लिए ख़ास</string>
+    <string name="intro_picks_body">आपके सुने हुए गानों के आधार पर नए कलाकार और मिक्स खोजें।</string>
+    <string name="intro_signed_in">आपने %1$s के रूप में साइन इन किया है। आपकी लाइब्रेरी, मिक्स और इतिहास सिंक हो गए हैं।</string>
+    <string name="intro_genres">कलाकारों और गानों के सुझाव पाने के लिए अपनी पसंद की शैलियाँ चुनें।</string>
+    <string name="intro_edition">ऑडियो संस्करण</string>
+</resources>

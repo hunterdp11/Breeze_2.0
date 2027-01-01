@@ -1,0 +1,20 @@
+<resources>
+    <string name="intro_sound">Pemutaran</string>
+    <string name="intro_sound_title">Hanya musik</string>
+    <string name="intro_sound_body">Langsung putar musik favorit dengan kontrol sederhana.</string>
+    <string name="intro_eq">Suara</string>
+    <string name="intro_eq_title">Sesuaikan suara headphone</string>
+    <string name="intro_eq_body">Atur bas dan kejernihan suara dengan ekualiser 10 pita.</string>
+    <string name="intro_lyrics">Lirik</string>
+    <string name="intro_lyrics_title">Ikuti setiap kata</string>
+    <string name="intro_lyrics_body">Lirik bergulir mengikuti lagu. Aktifkan terjemahan kapan saja.</string>
+    <string name="intro_rooms">Ruang siaran</string>
+    <string name="intro_rooms_title">Dengarkan bersama</string>
+    <string name="intro_rooms_body">Buat ruang publik atau pribadi untuk mendengarkan lagu bersama teman secara serentak.</string>
+    <string name="intro_picks">Jelajahi</string>
+    <string name="intro_picks_title">Pilihan untukmu</string>
+    <string name="intro_picks_body">Temukan artis dan koleksi baru berdasarkan musik yang kamu dengarkan.</string>
+    <string name="intro_signed_in">Masuk sebagai %1$s. Koleksi, campuran lagu, dan riwayatmu sudah disinkronkan.</string>
+    <string name="intro_genres">Pilih genre favorit untuk mendapatkan saran artis dan lagu.</string>
+    <string name="intro_edition">Edisi audio</string>
+</resources>

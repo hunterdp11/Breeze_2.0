@@ -1,0 +1,20 @@
+<resources>
+    <string name="intro_sound">देंखो</string>
+    <string name="intro_sound_title">नोंथांनि मोजां मोननाय देंखो</string>
+    <string name="intro_sound_body">गोरलै महरै नोंथांनि मोजां मोननाय मेथाइखौ खोनासं।</string>
+    <string name="intro_eq">सोदोब</string>
+    <string name="intro_eq_title">हेडफननि सोदोबखौ साजाय</string>
+    <string name="intro_eq_body">१०-बेन्ड इकुवेलाइजारजों बेस आरो सोदोबनि रोखा खालामनायखौ सोलाय।</string>
+    <string name="intro_lyrics">मेथाइनि सोदोब</string>
+    <string name="intro_lyrics_title">मेथाइजों लोगोसे रोजाब</string>
+    <string name="intro_lyrics_body">मेथाइजों लोगोसे सोदोबफोरा दावगायो। लुबैयोब्ला राव सोलायनायखौ नाय।</string>
+    <string name="intro_rooms">लाइभ रुम</string>
+    <string name="intro_rooms_title">लोगोसे खोनासं</string>
+    <string name="intro_rooms_body">रायजोआरि एबा गावनि रुम खेवना लोगोफोरजों लोगोसे एखे समाव एखे मेथाइ खोनासं।</string>
+    <string name="intro_picks">नागिर</string>
+    <string name="intro_picks_title">नोंथांनि थाखाय</string>
+    <string name="intro_picks_body">नोंथाङा खोनासंनाय मेथाइनि सायाव सोनारना गोदान मेथाइगिरि आरो मिक्स नागिर।</string>
+    <string name="intro_signed_in">%1$s महरै साइन इन खालामबाय। नोंथांनि लाइब्रेरी, मिक्स आरो जारिमिनखौ सिंक खालामबाय।</string>
+    <string name="intro_genres">मेथाइगिरि आरो मेथाइनि सुबुरुन मोननो मोजां मोननाय देंखोनि रोखोम सायख’।</string>
+    <string name="intro_edition">अडिअ’ बिसान</string>
+</resources>

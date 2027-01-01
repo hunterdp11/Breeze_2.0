@@ -1,0 +1,20 @@
+<resources>
+    <string name="intro_sound">Wiedergabe</string>
+    <string name="intro_sound_title">Einfach Musik</string>
+    <string name="intro_sound_body">Mit wenigen Handgriffen hörst du sofort deine Lieblingsmusik.</string>
+    <string name="intro_eq">Klang</string>
+    <string name="intro_eq_title">Dein Kopfhörer, dein Klang</string>
+    <string name="intro_eq_body">Mit dem 10-Band-Equalizer regelst du Bass und Klarheit.</string>
+    <string name="intro_lyrics">Liedtexte</string>
+    <string name="intro_lyrics_title">Wort für Wort dabei</string>
+    <string name="intro_lyrics_body">Der Text läuft mit dem Song mit. Schalte bei Bedarf Übersetzungen ein.</string>
+    <string name="intro_rooms">Live-Räume</string>
+    <string name="intro_rooms_title">Gemeinsam hören</string>
+    <string name="intro_rooms_body">Eröffne einen öffentlichen oder privaten Raum und höre mit Freunden synchron Musik.</string>
+    <string name="intro_picks">Entdecken</string>
+    <string name="intro_picks_title">Für dich ausgewählt</string>
+    <string name="intro_picks_body">Entdecke neue Künstler und Mixe, die zu deiner Musik passen.</string>
+    <string name="intro_signed_in">Als %1$s angemeldet. Deine Mediathek, Mixe und dein Verlauf sind synchronisiert.</string>
+    <string name="intro_genres">Wähle deine Lieblingsgenres für passende Künstler und Songs.</string>
+    <string name="intro_edition">Audioausgabe</string>
+</resources>

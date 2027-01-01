@@ -1,0 +1,9 @@
+<resources>
+    <string name="voice_search">Voice search</string>
+    <string name="voice_listening">Listening…</string>
+    <string name="voice_processing">Finishing up…</string>
+    <string name="voice_permission">Allow microphone access in Settings to search by voice.</string>
+    <string name="voice_unavailable">Voice search is unavailable on this device or in this language.</string>
+    <string name="voice_network">Check your connection and try again.</string>
+    <string name="voice_retry">Could you say that again?</string>
+</resources>

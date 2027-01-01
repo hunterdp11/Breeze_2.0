@@ -1,0 +1,20 @@
+<resources>
+    <string name="intro_sound">সংগীত</string>
+    <string name="intro_sound_title">কেৱল আপোনাৰ সংগীত</string>
+    <string name="intro_sound_body">সহজ নিয়ন্ত্ৰণৰ সহায়ত লগে লগে আপোনাৰ প্ৰিয় গীত শুনক।</string>
+    <string name="intro_eq">শব্দ</string>
+    <string name="intro_eq_title">হেডফোনৰ শব্দ সজাওক</string>
+    <string name="intro_eq_body">১০-বেণ্ড ইকুৱেলাইজাৰেৰে বেছ আৰু শব্দৰ স্পষ্টতা সালসলনি কৰক।</string>
+    <string name="intro_lyrics">গীতৰ কথা</string>
+    <string name="intro_lyrics_title">গীতৰ লগে লগে গাওক</string>
+    <string name="intro_lyrics_body">গীতৰ তালে তালে কথাবোৰ আগবাঢ়ে। ইচ্ছা কৰিলে অনুবাদ চাব পাৰে।</string>
+    <string name="intro_rooms">লাইভ ৰুম</string>
+    <string name="intro_rooms_title">একেলগে শুনক</string>
+    <string name="intro_rooms_body">ৰাজহুৱা বা ব্যক্তিগত ৰুম খুলি বন্ধুসকলৰ সৈতে একে সময়তে একেটা গীত শুনক।</string>
+    <string name="intro_picks">অন্বেষণ</string>
+    <string name="intro_picks_title">আপোনাৰ বাবে বাছনি</string>
+    <string name="intro_picks_body">আপুনি শুনা গীতৰ আধাৰত নতুন শিল্পী আৰু মিক্স বিচাৰি পাওক।</string>
+    <string name="intro_signed_in">%1$s হিচাপে ছাইন ইন কৰিছে। আপোনাৰ লাইব্ৰেৰী, মিক্স আৰু ইতিহাস ছিংক হৈছে।</string>
+    <string name="intro_genres">শিল্পী আৰু গীতৰ পৰামৰ্শ পাবলৈ আপোনাৰ পছন্দৰ সংগীতৰ ধৰণ বাছক।</string>
+    <string name="intro_edition">অডিঅ’ সংস্কৰণ</string>
+</resources>

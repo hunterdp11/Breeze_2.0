@@ -1,0 +1,21 @@
+Breeze for Android
+Copyright 2026 hunterdp11 and contributors
+https://github.com/hunterdp11/Breeze_2.0
+
+Breeze code is licensed under the GNU General Public License, version 3 only.
+See LICENSE for the license text and CREDITS.md for third-party sources.
+
+NewPipeExtractor is developed by TeamNewPipe and contributors.
+Copyright 2011 The nanojson Authors. Licensed under Apache 2.0.
+
+Android builds modify protolite-well-known-types 18.0.0.
+Breeze removes the duplicate DescriptorProtos classes from its classes.jar
+during the build. protobuf-javalite supplies those classes.
+
+Gradle wrapper scripts and JAR are distributed under Apache 2.0.
+The Gradle distribution notice is reproduced in licenses/Gradle-NOTICE.txt.
+See licenses/RUNTIME.md for the Android runtime dependency inventory.
+
+The Google sign-in marks identify the Google sign-in action. Google, YouTube
+and other service names and marks belong to their respective owners.
+Breeze is independent of these services.
